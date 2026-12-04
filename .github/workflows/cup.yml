@@ -1,0 +1,42 @@
+name: 2026 PFL Holiday Trophy
+
+on:
+  schedule:
+    - cron: "41 * * * *"   # every hour: live scores during a gameweek, results once FPL confirms them
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "update = refresh scores. draw = make the qualifying draw (only works once)"
+        type: choice
+        options: [update, draw]
+        default: update
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cup
+  cancel-in-progress: false
+
+jobs:
+  cup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw or update the bracket
+        env:
+          ACTION: ${{ github.event.inputs.action || 'update' }}
+        run: |
+          if [ "$ACTION" = "draw" ]; then
+            python3 cup.py draw 14
+          elif [ -f bracket.json ]; then
+            python3 cup.py update
+          else
+            echo "No draw yet."
+          fi
+      - name: Save the bracket
+        run: |
+          git config user.name "pfl-cup-bot"
+          git config user.email "pfl-cup-bot@users.noreply.github.com"
+          git add bracket.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Update cup bracket" && git push)
