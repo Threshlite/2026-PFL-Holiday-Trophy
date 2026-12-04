@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""2026 PFL Holiday Trophy: knockout tournament across the 7 PFL head-to-head divisions.
+
+  python3 cup.py draw      # one-off: random qualifying draw, writes bracket.json
+  python3 cup.py update    # fetch FPL scores, settle finished rounds, advance winners
+
+Rules
+- Qualifying (first GW): everyone except the bye team(s) is drawn into random pairs.
+  The bye team(s) qualify automatically; the highest-scoring winners fill the remaining
+  places in the round of 64, which is then drawn at random.
+- Every later round: winners meet in bracket order until the final.
+- Score = gameweek points minus transfer hits.
+- Ties (and the qualifying cut) are decided by, in order: vice-captain's points,
+  bonus points from the starting XI, bench points, season total, then a coin flip
+  drawn in advance (stored as each team's "lot" in bracket.json).
+"""
+import json, random, sys, time, urllib.request
+from datetime import datetime, timezone
+
+API = "https://fantasy.premierleague.com/api"
+STATE = "bracket.json"
+
+DIVISIONS = [
+    ("Premier League", 38270), ("Championship", 38369), ("League One", 38496),
+    ("League Two", 38588), ("National League", 38737),
+    ("National League North", 547815), ("National League South", 720394),
+]
+EXCLUDE = [41419]          # deleted FPL account (League One)
+BYES = [7260]              # Ftfc, last season's winner
+BRACKET_SIZE = 64
+ROUND_NAMES = ["Round of 64", "Round of 32", "Round of 16", "Quarter-finals", "Semi-finals", "Final"]
+
+TIEBREAK_LABELS = ["Score", "Vice-captain points", "Starting XI bonus points",
+                   "Bench points", "Season total", "Coin flip"]
+
+
+def get(path, tries=4):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(API + path, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(3 * (i + 1))
+
+
+def now():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# ---------------------------------------------------------------- draw
+def draw(start_gw):
+    import os
+    if os.path.exists(STATE):
+        sys.exit("bracket.json already exists: the draw has been made and can't be re-run.")
+    teams = {}
+    for div, lid in DIVISIONS:
+        for r in get(f"/leagues-h2h/{lid}/standings/")["standings"]["results"]:
+            if r["entry"] in EXCLUDE:
+                continue
+            teams[str(r["entry"])] = {"name": r["entry_name"], "manager": r["player_name"],
+                                     "division": div, "lot": random.random()}
+    byes = [str(b) for b in BYES]
+    pool = [t for t in teams if t not in byes]
+    random.shuffle(pool)
+    if len(pool) % 2:
+        sys.exit("Odd number of teams in the qualifying draw: add or remove a bye")
+    matches = [{"a": pool[i], "b": pool[i + 1]} for i in range(0, len(pool), 2)]
+    rounds = [{"name": "Qualifying", "gw": start_gw, "status": "upcoming",
+               "byes": byes, "matches": matches}]
+    for i, name in enumerate(ROUND_NAMES):
+        rounds.append({"name": name, "gw": start_gw + 1 + i, "status": "upcoming", "matches": []})
+    state = {"title": "2026 PFL Holiday Trophy", "drawn_at": now(), "updated_at": now(), "teams": teams,
+             "rounds": rounds, "champion": None}
+    save(state)
+    print(f"Drew {len(teams)} teams: {len(matches)} qualifying matches, byes: {byes}")
+
+
+# ---------------------------------------------------------------- scoring
+_live = {}
+
+
+def live(gw):
+    if gw not in _live:
+        _live[gw] = {e["id"]: e["stats"] for e in get(f"/event/{gw}/live/")["elements"]}
+    return _live[gw]
+
+
+def metrics(team_id, gw, lot):
+    """Score plus every tiebreaker, as a tuple that sorts best-first when reversed."""
+    p = get(f"/entry/{team_id}/event/{gw}/picks/")
+    eh, stats = p["entry_history"], live(gw)
+    score = eh["points"] - eh["event_transfers_cost"]
+    vc = next((pk["element"] for pk in p["picks"] if pk["is_vice_captain"]), None)
+    vc_pts = stats.get(vc, {}).get("total_points", 0)
+    xi = [pk["element"] for pk in p["picks"] if pk["position"] <= 11]
+    for sub in p.get("automatic_subs", []):           # starting XI after automatic subs
+        if sub["element_out"] in xi:
+            xi[xi.index(sub["element_out"])] = sub["element_in"]
+    bonus = sum(stats.get(el, {}).get("bonus", 0) for el in xi)
+    return [score, vc_pts, bonus, eh["points_on_bench"], eh["total_points"], round(lot, 6)]
+
+
+def decided_by(ma, mb):
+    for i in range(1, len(ma)):
+        if ma[i] != mb[i]:
+            return f"{TIEBREAK_LABELS[i]} ({ma[i]} v {mb[i]})" if i < 5 else TIEBREAK_LABELS[i]
+    return TIEBREAK_LABELS[-1]
+
+
+# ---------------------------------------------------------------- update
+def gw_status():
+    events = get("/bootstrap-static/")["events"]
+    current = next((e["id"] for e in events if e["is_current"]), 0)
+    done = {e["id"] for e in events if e["finished"] and e["data_checked"]}
+    return current, done
+
+
+def score_round(state, rnd, final):
+    gw, teams = rnd["gw"], state["teams"]
+    cache = {}
+
+    def m(t):
+        if t not in cache:
+            cache[t] = metrics(t, gw, teams[t]["lot"])
+        return cache[t]
+
+    for match in rnd["matches"]:
+        a, b = match["a"], match["b"]
+        ma, mb = m(a), m(b)
+        match["a_score"], match["b_score"] = ma[0], mb[0]
+        if final:
+            win = a if ma > mb else b
+            match["winner"] = win
+            match["decided_by"] = None if ma[0] != mb[0] else decided_by(ma, mb) if win == a else decided_by(mb, ma)
+            match["metrics"] = {a: ma, b: mb}
+    return cache
+
+
+def advance(state, idx, cache):
+    rounds, rnd = state["rounds"], state["rounds"][idx]
+    winners = [mt["winner"] for mt in rnd["matches"]]
+    if rnd["name"] == "Qualifying":
+        spots = BRACKET_SIZE - len(rnd["byes"])
+        ranked = sorted(winners, key=lambda t: cache[t], reverse=True)
+        rnd["winner_ranking"] = ranked
+        qualified = rnd["byes"] + ranked[:spots]
+        rnd["qualified"] = qualified
+        field = qualified[:]
+        random.shuffle(field)
+    else:
+        field = winners
+    if idx + 1 < len(rounds):
+        rounds[idx + 1]["matches"] = [{"a": field[i], "b": field[i + 1]} for i in range(0, len(field), 2)]
+    else:
+        state["champion"] = winners[0]
+
+
+def update():
+    state = json.load(open(STATE))
+    before = json.dumps(state, sort_keys=True)
+    current, done = gw_status()
+    for idx, rnd in enumerate(state["rounds"]):
+        if rnd["status"] == "complete":
+            continue
+        if not rnd["matches"] or rnd["gw"] > current:
+            break
+        final = rnd["gw"] in done
+        cache = score_round(state, rnd, final)
+        if final:
+            rnd["status"] = "complete"
+            advance(state, idx, cache)
+            print(f"{rnd['name']} (GW {rnd['gw']}) settled.")
+            continue
+        rnd["status"] = "live"
+        print(f"{rnd['name']} (GW {rnd['gw']}) live scores updated.")
+        break
+    if json.dumps(state, sort_keys=True) != before:
+        state["updated_at"] = now()
+        save(state)
+    else:
+        print("Nothing new.")
+
+
+def save(state):
+    with open(STATE, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "update"
+    if cmd == "draw":
+        draw(int(sys.argv[2]) if len(sys.argv) > 2 else 14)
+    else:
+        update()
