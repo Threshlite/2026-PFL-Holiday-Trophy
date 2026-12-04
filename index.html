@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 PFL Holiday Trophy</title>
+<style>
+  :root {
+    --bg: #0f1420; --panel: #171e2e; --card: #1e2639; --line: #2c3650;
+    --text: #e8ecf4; --muted: #8b95ab; --win: #3ddc97; --live: #ff5c7a; --gold: #f5c542; --hl: #4d8dff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 20px 20px 8px; max-width: 1400px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 26px; letter-spacing: .5px; }
+  .sub { color: var(--muted); margin-top: 4px; }
+  .champ { margin: 14px 0 4px; padding: 14px 18px; border-radius: 12px; font-size: 18px;
+           background: linear-gradient(90deg, #3a2f0b, #1e2639); border: 1px solid var(--gold); }
+  .champ b { color: var(--gold); }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+  .tabs button { background: var(--panel); color: var(--muted); border: 1px solid var(--line);
+                 padding: 8px 14px; border-radius: 8px; cursor: pointer; font: inherit; }
+  .tabs button.on { color: var(--text); border-color: var(--hl); }
+  input[type=search] { flex: 1; min-width: 200px; max-width: 360px; background: var(--panel); color: var(--text);
+                       border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font: inherit; }
+  main { max-width: 1400px; margin: 0 auto; padding: 10px 20px 40px; }
+  .hidden { display: none !important; }
+
+  /* bracket */
+  .bracket-wrap { overflow-x: auto; padding-bottom: 10px; }
+  .bracket { display: flex; gap: 18px; min-width: max-content; }
+  .col { display: flex; flex-direction: column; width: 230px; }
+  .col h3 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted);
+            position: sticky; top: 0; background: var(--bg); padding: 6px 0; z-index: 1; }
+  .col h3 .gw { font-weight: 400; }
+  .col .matches { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 6px; }
+
+  .match { background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .match.live { border-color: var(--live); }
+  .row { display: flex; align-items: center; gap: 8px; padding: 5px 9px; min-height: 30px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .div { display: block; font-size: 11px; color: var(--muted); }
+  .row .score { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 26px; text-align: right; }
+  .row.win .name { font-weight: 700; }
+  .row.win .score { color: var(--win); }
+  .row.lose { opacity: .45; }
+  .row.tbd .name { color: var(--muted); font-style: italic; }
+  .row.hl { background: rgba(77,141,255,.22); opacity: 1; }
+  .note { font-size: 11px; color: var(--gold); padding: 3px 9px 5px; border-top: 1px dashed var(--line); }
+  .tag { font-size: 10px; font-weight: 700; color: #fff; background: var(--live); border-radius: 4px; padding: 1px 5px; margin-left: 6px; }
+
+  /* qualifying */
+  .qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .badge { font-size: 10px; font-weight: 700; border-radius: 4px; padding: 1px 6px; margin-left: 4px; }
+  .badge.q { background: rgba(61,220,151,.18); color: var(--win); }
+  .badge.out { background: rgba(255,92,122,.15); color: var(--live); }
+  .badge.bye { background: rgba(245,197,66,.18); color: var(--gold); }
+  .section-title { margin: 22px 0 10px; font-size: 16px; }
+  .info { color: var(--muted); max-width: 820px; }
+  table { border-collapse: collapse; width: 100%; max-width: 640px; }
+  td, th { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.cut td { border-bottom: 2px solid var(--live); }
+  tr.hl td { background: rgba(77,141,255,.22); }
+  .empty { padding: 40px; text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏆 <span id="title">2026 PFL Holiday Trophy</span></h1>
+  <div class="sub" id="status">Loading…</div>
+  <div id="champ"></div>
+  <div class="controls">
+    <div class="tabs">
+      <button data-tab="bracket" class="on">Bracket</button>
+      <button data-tab="qual">Qualifying</button>
+      <button data-tab="rules">Rules</button>
+    </div>
+    <input type="search" id="search" placeholder="Find your team…" autocomplete="off">
+  </div>
+</header>
+<main>
+  <section id="tab-bracket"><div class="bracket-wrap"><div class="bracket" id="bracket"></div></div></section>
+  <section id="tab-qual" class="hidden"></section>
+  <section id="tab-rules" class="hidden">
+    <div class="info">
+      <h2 class="section-title">How it works</h2>
+      <p><b>Qualifying (GW 14):</b> every team from the 7 PFL divisions is drawn at random into head-to-head matches.
+         Last season's winner gets a bye. The highest-scoring qualifying winners fill the rest of the Round of 64.
+         Losers are out, and winners outside the top places are also out.</p>
+      <p><b>Round of 64 onward:</b> qualified teams are drawn into a random bracket. Win your match to advance; one
+         round per gameweek until the Final.</p>
+      <p><b>Scores</b> are gameweek points minus transfer hits.</p>
+      <p><b>Tiebreakers</b>, in order: vice-captain's points → bonus points from the starting XI → bench points →
+         season total → coin flip (pre-drawn).</p>
+      <p>This page updates automatically, including live scores during a gameweek. Results are final once FPL confirms
+         the gameweek's scores.</p>
+    </div>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S = null, query = "";
+
+function teamRow(id, score, cls) {
+  if (!id) return `<div class="row tbd"><span class="name">TBD</span></div>`;
+  const t = S.teams[id];
+  const hl = query && t.name.toLowerCase().includes(query) ? " hl" : "";
+  return `<div class="row ${cls}${hl}" data-team="${id}"><span class="name">${esc(t.name)}<span class="div">${esc(t.division)}</span></span>` +
+         `<span class="score">${score ?? ""}</span></div>`;
+}
+
+function matchCard(m, round) {
+  if (!m) return `<div class="match">${teamRow(null)}${teamRow(null)}</div>`;
+  const done = !!m.winner, live = round.status === "live";
+  const cls = id => done ? (m.winner === id ? "win" : "lose") : "";
+  let note = "";
+  if (done && m.decided_by) note = `<div class="note">${esc(S.teams[m.winner].name)} won on ${esc(m.decided_by)}</div>`;
+  return `<div class="match${live ? " live" : ""}">${teamRow(m.a, m.a_score, cls(m.a))}${teamRow(m.b, m.b_score, cls(m.b))}${note}</div>`;
+}
+
+function roundHead(r) {
+  const tag = r.status === "live" ? `<span class="tag">LIVE</span>` : "";
+  return `<h3>${esc(r.name)} <span class="gw">· GW ${r.gw}</span>${tag}</h3>`;
+}
+
+function renderBracket() {
+  const rounds = S.rounds.slice(1);
+  let size = 32, html = "";
+  for (const r of rounds) {
+    let cards = "";
+    for (let i = 0; i < size; i++) cards += matchCard(r.matches[i], r);
+    html += `<div class="col">${roundHead(r)}<div class="matches">${cards}</div></div>`;
+    size = Math.max(1, size / 2);
+  }
+  $("#bracket").innerHTML = html;
+}
+
+function renderQual() {
+  const q = S.rounds[0];
+  const qualified = new Set(q.qualified || []);
+  const settled = q.status === "complete";
+  const winners = new Set(q.matches.map(m => m.winner));
+  const badge = id => !settled ? "" : qualified.has(id) ? `<span class="badge q">QUALIFIED</span>` :
+    winners.has(id) ? `<span class="badge out">MISSED CUT</span>` : `<span class="badge out">OUT</span>`;
+  let html = `<h2 class="section-title">Qualifying · GW ${q.gw} ${q.status === "live" ? '<span class="tag">LIVE</span>' : ""}</h2>`;
+  html += `<p class="info">${q.matches.length} matches. ${q.byes.length ? "Bye: " + q.byes.map(b => "<b>" + esc(S.teams[b].name) + "</b>").join(", ") + ". " : ""}` +
+          `The top ${64 - q.byes.length} winners by score (then tiebreakers) reach the Round of 64.</p>`;
+  html += `<div class="qgrid">` + q.matches.map(m => matchCard(m, q)).join("") + `</div>`;
+
+  if (settled && q.winner_ranking) {
+    const metrics = {};
+    q.matches.forEach(m => Object.assign(metrics, m.metrics || {}));
+    const cut = 64 - q.byes.length;
+    html += `<h2 class="section-title">Qualifying winners ranked</h2><p class="info">Red line = the cut. Columns are the tiebreakers in order.</p>`;
+    html += `<table><tr><th>#</th><th>Team</th><th>Score</th><th>VC</th><th>Bonus</th><th>Bench</th><th></th></tr>`;
+    q.winner_ranking.forEach((id, i) => {
+      const t = S.teams[id], mt = metrics[id] || [];
+      const hl = query && t.name.toLowerCase().includes(query) ? "hl" : "";
+      html += `<tr class="${i === cut - 1 ? "cut " : ""}${hl}"><td class="n">${i + 1}</td><td>${esc(t.name)}</td>` +
+              `<td class="n">${mt[0]}</td><td class="n">${mt[1]}</td><td class="n">${mt[2]}</td><td class="n">${mt[3]}</td>` +
+              `<td>${i < cut ? '<span class="badge q">IN</span>' : '<span class="badge out">OUT</span>'}</td></tr>`;
+    });
+    html += `</table>`;
+  }
+  $("#tab-qual").innerHTML = html;
+  // add qualified/out badges next to names on qualifying cards
+  if (settled) document.querySelectorAll("#tab-qual .row[data-team]").forEach(el => {
+    el.querySelector(".name").insertAdjacentHTML("beforeend", badge(el.dataset.team));
+  });
+}
+
+function renderHeader() {
+  $("#title").textContent = S.title || "2026 PFL Holiday Trophy";
+  const cur = S.rounds.find(r => r.status === "live") || S.rounds.find(r => r.status !== "complete");
+  const when = new Date(S.updated_at).toLocaleString();
+  $("#status").textContent = (S.champion ? "Tournament complete" : cur ? `${cur.name} · GW ${cur.gw}` + (cur.status === "live" ? " · live" : " · upcoming") : "") +
+                             ` · ${Object.keys(S.teams).length} teams · updated ${when}`;
+  $("#champ").innerHTML = S.champion ? `<div class="champ">🏆 Champion: <b>${esc(S.teams[S.champion].name)}</b> <span class="sub">(${esc(S.teams[S.champion].manager)} · ${esc(S.teams[S.champion].division)})</span></div>` : "";
+}
+
+function render() {
+  renderHeader(); renderBracket(); renderQual();
+}
+
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+function showTab(name) {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === name));
+  ["bracket", "qual", "rules"].forEach(t => $("#tab-" + t).classList.toggle("hidden", t !== name));
+}
+
+$("#search").addEventListener("input", e => {
+  query = e.target.value.trim().toLowerCase();
+  if (!S) return;
+  renderBracket(); renderQual();
+  const first = document.querySelector("main section:not(.hidden) .hl");
+  if (first) first.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+});
+
+fetch("bracket.json?v=" + Date.now()).then(r => {
+  if (!r.ok) throw new Error("no draw");
+  return r.json();
+}).then(data => {
+  S = data; render();
+  if (S.rounds[0].status !== "complete") showTab("qual");
+}).catch(() => {
+  $("#status").textContent = "The qualifying draw hasn't been made yet. Check back soon!";
+  $("#bracket").innerHTML = "";
+  $("#tab-bracket").innerHTML = `<div class="empty">Draw coming soon.</div>`;
+});
+</script>
+</body>
+</html>
