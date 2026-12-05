@@ -82,6 +82,18 @@ def draw(start_gw):
 
 # ---------------------------------------------------------------- scoring
 _live = {}
+_players = {}
+
+
+def players():
+    """id -> [short name, club, position] for every FPL player."""
+    if not _players:
+        b = get("/bootstrap-static/")
+        clubs = {t["id"]: t["short_name"] for t in b["teams"]}
+        pos = {1: "GK", 2: "DEF", 3: "MID", 4: "FWD", 5: "MGR"}
+        for e in b["elements"]:
+            _players[e["id"]] = [e["web_name"], clubs.get(e["team"], ""), pos.get(e["element_type"], "")]
+    return _players
 
 
 def live(gw):
@@ -90,8 +102,9 @@ def live(gw):
     return _live[gw]
 
 
-def metrics(team_id, gw, lot):
-    """Score plus every tiebreaker, as a tuple that sorts best-first when reversed."""
+def metrics(team_id, gw, lot, lineup_out=None):
+    """Score plus every tiebreaker, as a tuple that sorts best-first when reversed.
+    If lineup_out is a dict, the team's selection is stored in it for the web page."""
     p = get(f"/entry/{team_id}/event/{gw}/picks/")
     eh, stats = p["entry_history"], live(gw)
     score = eh["points"] - eh["event_transfers_cost"]
@@ -102,6 +115,16 @@ def metrics(team_id, gw, lot):
         if sub["element_out"] in xi:
             xi[xi.index(sub["element_out"])] = sub["element_in"]
     bonus = sum(stats.get(el, {}).get("bonus", 0) for el in xi)
+    if lineup_out is not None:
+        # each pick: [player id, position 1-15, multiplier, captain, vice, raw points, minutes]
+        lineup_out.update({
+            "chip": p.get("active_chip"),
+            "hits": eh["event_transfers_cost"],
+            "picks": [[pk["element"], pk["position"], pk["multiplier"], int(pk["is_captain"]),
+                       int(pk["is_vice_captain"]), stats.get(pk["element"], {}).get("total_points", 0),
+                       stats.get(pk["element"], {}).get("minutes", 0)] for pk in p["picks"]],
+            "subs": [[s_["element_in"], s_["element_out"]] for s_ in p.get("automatic_subs", [])],
+        })
     return [score, vc_pts, bonus, eh["points_on_bench"], eh["total_points"], round(lot, 6)]
 
 
@@ -124,9 +147,16 @@ def score_round(state, rnd, final):
     gw, teams = rnd["gw"], state["teams"]
     cache = {}
 
+    lineups = rnd.setdefault("lineups", {})
+    names = state.setdefault("players", {})
+
     def m(t):
         if t not in cache:
-            cache[t] = metrics(t, gw, teams[t]["lot"])
+            lineup = {}
+            cache[t] = metrics(t, gw, teams[t]["lot"], lineup)
+            lineups[t] = lineup
+            for pk in lineup["picks"]:
+                names.setdefault(str(pk[0]), players().get(pk[0], ["?", "", ""]))
         return cache[t]
 
     for match in rnd["matches"]:
