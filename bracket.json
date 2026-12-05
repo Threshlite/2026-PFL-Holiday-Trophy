@@ -1,0 +1,1166 @@
+{
+ "title": "2026 PFL Holiday Trophy",
+ "drawn_at": "2026-12-05T00:00:25Z",
+ "updated_at": "2026-12-05T00:00:25Z",
+ "teams": {
+  "72017": {
+   "name": "Earth, Wind & Dier",
+   "manager": "Andrew Barton",
+   "division": "Premier League",
+   "lot": 0.3320541735243818
+  },
+  "495553": {
+   "name": "Leicestershire Sauce",
+   "manager": "Daniel W",
+   "division": "Premier League",
+   "lot": 0.2955804109988679
+  },
+  "116752": {
+   "name": "coldpalms",
+   "manager": "Eduard Margescu",
+   "division": "Premier League",
+   "lot": 0.030422279107751415
+  },
+  "170435": {
+   "name": "Marthematics",
+   "manager": "Matthew Swindlehurst",
+   "division": "Premier League",
+   "lot": 0.4880170497336257
+  },
+  "8527": {
+   "name": "JudeGotaFriendinMe",
+   "manager": "Chioma A",
+   "division": "Premier League",
+   "lot": 0.03371632880929276
+  },
+  "4550572": {
+   "name": "Lemon Peng",
+   "manager": "Leo Sndk",
+   "division": "Premier League",
+   "lot": 0.7180844239797527
+  },
+  "134948": {
+   "name": "not too xabi",
+   "manager": "Alex Ang",
+   "division": "Premier League",
+   "lot": 0.7424332802742861
+  },
+  "42397": {
+   "name": "Bruno Dos Tres",
+   "manager": "Steve Trimble",
+   "division": "Premier League",
+   "lot": 0.03426628249411123
+  },
+  "2388486": {
+   "name": "Sheriff's Squad",
+   "manager": "Syarif Abdul-Wahed",
+   "division": "Premier League",
+   "lot": 0.19027504007912033
+  },
+  "4123": {
+   "name": "FC Nexora",
+   "manager": "Hakeem Mensah",
+   "division": "Premier League",
+   "lot": 0.814250339354773
+  },
+  "74706": {
+   "name": "Göztepagh",
+   "manager": "Onur Aksoyek",
+   "division": "Premier League",
+   "lot": 0.8201448281301791
+  },
+  "3327276": {
+   "name": "That's Business",
+   "manager": "Campbell Macdonald",
+   "division": "Premier League",
+   "lot": 0.24504319771139693
+  },
+  "664331": {
+   "name": "Saytara",
+   "manager": "Mahmoud Ali",
+   "division": "Premier League",
+   "lot": 0.13642691808106588
+  },
+  "21852": {
+   "name": "Zirkzee me rollin",
+   "manager": "Rene Clemeth Bruth",
+   "division": "Premier League",
+   "lot": 0.41956310890807214
+  },
+  "604439": {
+   "name": "Cheers Geoff",
+   "manager": "Anindya Bebarta Pattnaik",
+   "division": "Premier League",
+   "lot": 0.8866702631075297
+  },
+  "244538": {
+   "name": "Merino Royale",
+   "manager": "Kyle Greely",
+   "division": "Premier League",
+   "lot": 0.6318063496933504
+  },
+  "120040": {
+   "name": "Licha Rock",
+   "manager": "Billy Summers",
+   "division": "Premier League",
+   "lot": 0.301222668697375
+  },
+  "7159": {
+   "name": "Howard Hamlin United",
+   "manager": "Dylan Murphy",
+   "division": "Premier League",
+   "lot": 0.8595572030430256
+  },
+  "21096": {
+   "name": "Six Heaven",
+   "manager": "Meemi Meisseli",
+   "division": "Premier League",
+   "lot": 0.9426627510542387
+  },
+  "2302443": {
+   "name": "Esperion FC",
+   "manager": "Pato Garza",
+   "division": "Premier League",
+   "lot": 0.40079144210442497
+  },
+  "212": {
+   "name": "DiomandeInTheRoefs",
+   "manager": "Ali S",
+   "division": "Championship",
+   "lot": 0.20604436614057775
+  },
+  "219976": {
+   "name": "Dark Artsenal",
+   "manager": "Dan Gordon",
+   "division": "Championship",
+   "lot": 0.024804799612122452
+  },
+  "1386433": {
+   "name": "Dunk & Disorderly",
+   "manager": "Juan Acosta",
+   "division": "Championship",
+   "lot": 0.2573959929182227
+  },
+  "4833361": {
+   "name": "Guim ãnd Rice",
+   "manager": "M T",
+   "division": "Championship",
+   "lot": 0.9847031677218584
+  },
+  "1544814": {
+   "name": "Sticky Toffee Puddin",
+   "manager": "Evan Purtill",
+   "division": "Championship",
+   "lot": 0.13587044954900662
+  },
+  "27375": {
+   "name": "Quantum of Tzolis",
+   "manager": "Sacha Hunter",
+   "division": "Championship",
+   "lot": 0.6535734562131735
+  },
+  "267272": {
+   "name": "Tarzanspor",
+   "manager": "Onur Ercan",
+   "division": "Championship",
+   "lot": 0.39680843932111465
+  },
+  "468650": {
+   "name": "Artetificial Intel",
+   "manager": "Eric Yaaj FPL DPS",
+   "division": "Championship",
+   "lot": 0.8771196857784115
+  },
+  "150294": {
+   "name": "Livin' Saliba Loca",
+   "manager": "Michael Golabek",
+   "division": "Championship",
+   "lot": 0.8238272719845279
+  },
+  "888229": {
+   "name": "Sweet Child O'Nien",
+   "manager": "Enda Murray",
+   "division": "Championship",
+   "lot": 0.9670304359171148
+  },
+  "925082": {
+   "name": "Groß Misconduct",
+   "manager": "Robin Joynson",
+   "division": "Championship",
+   "lot": 0.6815265507600432
+  },
+  "630234": {
+   "name": "Tottenham Burgers",
+   "manager": "Sidney Baroi",
+   "division": "Championship",
+   "lot": 0.5744453104999336
+  },
+  "1797146": {
+   "name": "UncleDad78",
+   "manager": "Michael Langseth",
+   "division": "Championship",
+   "lot": 0.04275514986765616
+  },
+  "14638": {
+   "name": "Liverpudlians",
+   "manager": "Cameron Smith",
+   "division": "Championship",
+   "lot": 0.45152569399401954
+  },
+  "460039": {
+   "name": "Take My Breath (A)",
+   "manager": "claire humby",
+   "division": "Championship",
+   "lot": 0.347127341748229
+  },
+  "11057": {
+   "name": "the VILLAINS",
+   "manager": "Peter Makropoulos",
+   "division": "Championship",
+   "lot": 0.1475384116973527
+  },
+  "20064": {
+   "name": "Kingsky",
+   "manager": "Andy Vo",
+   "division": "Championship",
+   "lot": 0.7163592488434447
+  },
+  "85599": {
+   "name": "Rozumisti",
+   "manager": "Egg Rzm",
+   "division": "Championship",
+   "lot": 0.5096229010315675
+  },
+  "166621": {
+   "name": "Lil Uzi Wirtz",
+   "manager": "Jasper Leung",
+   "division": "Championship",
+   "lot": 0.9304167311571209
+  },
+  "2291647": {
+   "name": "Blinders FC",
+   "manager": "Callum Vane",
+   "division": "Championship",
+   "lot": 0.24918335813140324
+  },
+  "355729": {
+   "name": "La Campeones",
+   "manager": "Soumyajit Sengupta",
+   "division": "League One",
+   "lot": 0.2067743744658731
+  },
+  "12903": {
+   "name": "No Porroblem",
+   "manager": "Jack Briggs",
+   "division": "League One",
+   "lot": 0.8338990294375456
+  },
+  "1224313": {
+   "name": "Ji-Sung Park the bus",
+   "manager": "Damon Tomkinson",
+   "division": "League One",
+   "lot": 0.947022289572556
+  },
+  "1303902": {
+   "name": "Major League Saka",
+   "manager": "Chase Dieleman",
+   "division": "League One",
+   "lot": 0.8994694674930063
+  },
+  "55239": {
+   "name": "HaCunha Mateta",
+   "manager": "Barry Aldworth",
+   "division": "League One",
+   "lot": 0.02718037380930194
+  },
+  "1655093": {
+   "name": "Mbeumboclaat",
+   "manager": "Christian Putra",
+   "division": "League One",
+   "lot": 0.22004363630611812
+  },
+  "68093": {
+   "name": "Lem's Team",
+   "manager": "D B",
+   "division": "League One",
+   "lot": 0.10139480394834477
+  },
+  "733062": {
+   "name": "The Big Welbeckowski",
+   "manager": "G. Ibrahim",
+   "division": "League One",
+   "lot": 0.6470546774619478
+  },
+  "1489870": {
+   "name": "ST4 City",
+   "manager": "Kieron Rogers",
+   "division": "League One",
+   "lot": 0.592609704047627
+  },
+  "974045": {
+   "name": "Escape from Alcaraz",
+   "manager": "Steven Mason",
+   "division": "League One",
+   "lot": 0.26005751630599294
+  },
+  "2781246": {
+   "name": "Smoking That Zaha",
+   "manager": "Samuel Kearney",
+   "division": "League One",
+   "lot": 0.5520810483759984
+  },
+  "44736": {
+   "name": "Quantum of Tzolis",
+   "manager": "Nishant Jha",
+   "division": "League One",
+   "lot": 0.0836225833315738
+  },
+  "19283": {
+   "name": "Saic",
+   "manager": "Sai Chalasani",
+   "division": "League One",
+   "lot": 0.19982178902381142
+  },
+  "303402": {
+   "name": "Kallum Squad",
+   "manager": "Kallum Ellis",
+   "division": "League One",
+   "lot": 0.053918615083958565
+  },
+  "2714812": {
+   "name": "Youri wizard Harry",
+   "manager": "Rahul Thangaraj",
+   "division": "League One",
+   "lot": 0.9934448699293019
+  },
+  "162467": {
+   "name": "BallsInMyGoalMouth",
+   "manager": "Matt Digby",
+   "division": "League One",
+   "lot": 0.9104275810686988
+  },
+  "1319219": {
+   "name": "Cold Palmer FC",
+   "manager": "Jack H",
+   "division": "League One",
+   "lot": 0.39092505967761193
+  },
+  "7260": {
+   "name": "Ftfc",
+   "manager": "Ferenc Foldvary",
+   "division": "League One",
+   "lot": 0.6199180674045267
+  },
+  "266928": {
+   "name": "Vasco Da Gilly",
+   "manager": "Christopher Gill",
+   "division": "League One",
+   "lot": 0.6775153095126513
+  },
+  "262060": {
+   "name": "Blunderland FC",
+   "manager": "J P",
+   "division": "League Two",
+   "lot": 0.15726383848448577
+  },
+  "191417": {
+   "name": "Lancashire United",
+   "manager": "Steven Journeaux",
+   "division": "League Two",
+   "lot": 0.2921294343437312
+  },
+  "22476": {
+   "name": "Dolazak Hrvata",
+   "manager": "Mihael Jelić",
+   "division": "League Two",
+   "lot": 0.17269796798664283
+  },
+  "394710": {
+   "name": "The Face   ͡° ͜ʖ ͡°",
+   "manager": "Mr. E",
+   "division": "League Two",
+   "lot": 0.23090557757919838
+  },
+  "3290": {
+   "name": "S1rRV's XI",
+   "manager": "Varun Ranipeta",
+   "division": "League Two",
+   "lot": 0.4910480489823019
+  },
+  "1056156": {
+   "name": "KozuPelinPase",
+   "manager": "Yulian Maslinkov",
+   "division": "League Two",
+   "lot": 0.8484852885580622
+  },
+  "371233": {
+   "name": "Sesko Clubcard",
+   "manager": "Andy Nguyen",
+   "division": "League Two",
+   "lot": 0.26662075545135244
+  },
+  "3280": {
+   "name": "Expected Regrets(xR)",
+   "manager": "Raúl CF",
+   "division": "League Two",
+   "lot": 0.08803957389258721
+  },
+  "15810": {
+   "name": "Gift of the Gab riel",
+   "manager": "Kieran .",
+   "division": "League Two",
+   "lot": 0.930799167868494
+  },
+  "1592": {
+   "name": "Joe and Co.",
+   "manager": "Joseph Laverick",
+   "division": "League Two",
+   "lot": 0.7192026277211611
+  },
+  "38943": {
+   "name": "XI Down Under",
+   "manager": "Josh Wilson",
+   "division": "League Two",
+   "lot": 0.8560746495547968
+  },
+  "32688": {
+   "name": "Kolzair FC",
+   "manager": "Shlok Mishra",
+   "division": "League Two",
+   "lot": 0.46906099521917755
+  },
+  "1383021": {
+   "name": "Glokwirtz Orange",
+   "manager": "David Rose",
+   "division": "League Two",
+   "lot": 0.9339620806434301
+  },
+  "3250627": {
+   "name": "The De Zerbi Code",
+   "manager": "Jack Lad",
+   "division": "League Two",
+   "lot": 0.5049228914167564
+  },
+  "137829": {
+   "name": "Pour Decisions",
+   "manager": "Deniz Sürenkök",
+   "division": "League Two",
+   "lot": 0.9040536060686732
+  },
+  "122178": {
+   "name": "FC Wirtzanäyte",
+   "manager": "Pauli Ursin",
+   "division": "League Two",
+   "lot": 0.5333039883102965
+  },
+  "2346343": {
+   "name": "Sit on Delap",
+   "manager": "Alex Venthem",
+   "division": "League Two",
+   "lot": 0.048330722578088015
+  },
+  "3942006": {
+   "name": "Gerbenn's Team",
+   "manager": "Gerbenn Seraphin",
+   "division": "League Two",
+   "lot": 0.6436160098388471
+  },
+  "2267624": {
+   "name": "Expected Regrets(xR)",
+   "manager": "Jay Roche",
+   "division": "League Two",
+   "lot": 0.6499018338276048
+  },
+  "354000": {
+   "name": "Jim City F.C.",
+   "manager": "James Carroll",
+   "division": "League Two",
+   "lot": 0.7918662242708941
+  },
+  "26806": {
+   "name": "Mitro Boomin",
+   "manager": "Zoki m",
+   "division": "National League",
+   "lot": 0.5193791553116055
+  },
+  "434788": {
+   "name": "Hydrators FC",
+   "manager": "Jack Murphy",
+   "division": "National League",
+   "lot": 0.09498079379082103
+  },
+  "394125": {
+   "name": "Samra All Stars",
+   "manager": "Danny Samra",
+   "division": "National League",
+   "lot": 0.9078579128988603
+  },
+  "181220": {
+   "name": "Peacemakers FC",
+   "manager": "Em Ogbodo",
+   "division": "National League",
+   "lot": 0.13795915811366066
+  },
+  "30961": {
+   "name": "GOATs Biryani",
+   "manager": "Sagar Munot",
+   "division": "National League",
+   "lot": 0.25525930697343113
+  },
+  "111648": {
+   "name": "KneeJerk FC",
+   "manager": "Austin Sandwich",
+   "division": "National League",
+   "lot": 0.6754644169840024
+  },
+  "689692": {
+   "name": "Patrick Thistle",
+   "manager": "Patrick Cobbold",
+   "division": "National League",
+   "lot": 0.3046008938436314
+  },
+  "423077": {
+   "name": "BossmanFPL",
+   "manager": "Raphaël Dufour",
+   "division": "National League",
+   "lot": 0.7587195825906822
+  },
+  "150992": {
+   "name": "Big Arj's Big Boys",
+   "manager": "Arjun Chauhan",
+   "division": "National League",
+   "lot": 0.11972707588173137
+  },
+  "13701": {
+   "name": "The Waterfall",
+   "manager": "Erlend Fossen",
+   "division": "National League",
+   "lot": 0.20216349902493014
+  },
+  "302": {
+   "name": "Rutter Woke Nonsense",
+   "manager": "Luke Pelham",
+   "division": "National League",
+   "lot": 0.0977992117964519
+  },
+  "11244": {
+   "name": "DeLigt This",
+   "manager": "Francis Higgins",
+   "division": "National League",
+   "lot": 0.21132672213058512
+  },
+  "82046": {
+   "name": "Quantum of Tzolis",
+   "manager": "Daniil Kabirov",
+   "division": "National League",
+   "lot": 0.7095029799217053
+  },
+  "559603": {
+   "name": "marry me calafiori",
+   "manager": "Marcel liu",
+   "division": "National League",
+   "lot": 0.926243295337149
+  },
+  "59541": {
+   "name": "Horvati Nisu Zagreb",
+   "manager": "Marcijan Pavlović",
+   "division": "National League",
+   "lot": 0.6993233005343643
+  },
+  "19868": {
+   "name": "DontPushMeArgentina",
+   "manager": "Eric Ziethen",
+   "division": "National League",
+   "lot": 0.7274481273409122
+  },
+  "53346": {
+   "name": "Dead Ball Society",
+   "manager": "Dan Gines",
+   "division": "National League",
+   "lot": 0.13956789308086004
+  },
+  "520273": {
+   "name": "Ravenwood FC",
+   "manager": "Tyler Hunsaker",
+   "division": "National League",
+   "lot": 0.6201602693143553
+  },
+  "311730": {
+   "name": "Botxo Boys",
+   "manager": "Sergio Gallego",
+   "division": "National League",
+   "lot": 0.7293446569230128
+  },
+  "5841538": {
+   "name": "DannyBallz",
+   "manager": "Daniel Miranda",
+   "division": "National League",
+   "lot": 0.9481691165495074
+  },
+  "71784": {
+   "name": "Tegus Tlacuaches",
+   "manager": "Jose M",
+   "division": "National League North",
+   "lot": 0.9513986267649415
+  },
+  "158612": {
+   "name": "How did I get here?",
+   "manager": "Sameer Ahmad",
+   "division": "National League North",
+   "lot": 0.409431239964286
+  },
+  "1647397": {
+   "name": "Calafiori Roll",
+   "manager": "Seamus Geoghegan",
+   "division": "National League North",
+   "lot": 0.6459975924006713
+  },
+  "858359": {
+   "name": "BRAKC FC",
+   "manager": "Inès Balança",
+   "division": "National League North",
+   "lot": 0.7439594050241396
+  },
+  "2677321": {
+   "name": "TiElevenMans",
+   "manager": "Adrian Walle",
+   "division": "National League North",
+   "lot": 0.8232738292034802
+  },
+  "925": {
+   "name": "EscapeFromTarkowski",
+   "manager": "Tobias Norder",
+   "division": "National League North",
+   "lot": 0.5733737237089015
+  },
+  "2827869": {
+   "name": "Erik Nine Hag",
+   "manager": "Isaac L",
+   "division": "National League North",
+   "lot": 0.5551759486938731
+  },
+  "60197": {
+   "name": "Definitely Mainoo",
+   "manager": "Conor M",
+   "division": "National League North",
+   "lot": 0.8101334294889109
+  },
+  "648695": {
+   "name": "Show Me The Mane",
+   "manager": "Isaac McIntyre",
+   "division": "National League North",
+   "lot": 0.4658547041758012
+  },
+  "687828": {
+   "name": "Slobby Seconds AFC",
+   "manager": "Sean P Brew",
+   "division": "National League North",
+   "lot": 0.40739468363636355
+  },
+  "106365": {
+   "name": "I'm Back FC",
+   "manager": "Mitchell DiFelice",
+   "division": "National League North",
+   "lot": 0.5434389159162426
+  },
+  "85417": {
+   "name": "Gabriel's Penalty",
+   "manager": "Aarav Kamath",
+   "division": "National League North",
+   "lot": 0.10782160384191763
+  },
+  "834274": {
+   "name": "Big Mbumbos",
+   "manager": "Rian Byrnes",
+   "division": "National League North",
+   "lot": 0.06633701500305589
+  },
+  "106470": {
+   "name": "Bendula FC",
+   "manager": "Gal Benda",
+   "division": "National League North",
+   "lot": 0.7134556751786001
+  },
+  "583352": {
+   "name": "Republic of Mancunha",
+   "manager": "Ali G",
+   "division": "National League North",
+   "lot": 0.7051631895672281
+  },
+  "1824587": {
+   "name": "MorJaM E Dogers",
+   "manager": "Ronnie Banks",
+   "division": "National League North",
+   "lot": 0.3174695362274529
+  },
+  "806282": {
+   "name": "Cucurella's Barber",
+   "manager": "Chris Hyde",
+   "division": "National League North",
+   "lot": 0.826647391416582
+  },
+  "1230674": {
+   "name": "Caissa F. C.",
+   "manager": "Alexandre Monteiro",
+   "division": "National League North",
+   "lot": 0.7498388450738168
+  },
+  "1965664": {
+   "name": "Red Nose Reijnders",
+   "manager": "Faithful Godswill",
+   "division": "National League North",
+   "lot": 0.2513061718910218
+  },
+  "691480": {
+   "name": "Jacket and dike",
+   "manager": "Jean-Francois Thery",
+   "division": "National League North",
+   "lot": 0.6442215317493069
+  },
+  "187862": {
+   "name": "Kcaj CF",
+   "manager": "Jack Andow",
+   "division": "National League South",
+   "lot": 0.9097671887145592
+  },
+  "603221": {
+   "name": "Not too Xabi",
+   "manager": "Karan Gvss",
+   "division": "National League South",
+   "lot": 0.17482799683802863
+  },
+  "609033": {
+   "name": "Daylight Brobbeyry",
+   "manager": "Mark Chapman",
+   "division": "National League South",
+   "lot": 0.8977675463384287
+  },
+  "4304474": {
+   "name": "No Salah",
+   "manager": "Daniel Lam",
+   "division": "National League South",
+   "lot": 0.7460107189919241
+  },
+  "1281623": {
+   "name": "Aegis FC",
+   "manager": "Talgat Dauren",
+   "division": "National League South",
+   "lot": 0.5531385127051086
+  },
+  "17023": {
+   "name": "Red Devils",
+   "manager": "Swagat Satpathy",
+   "division": "National League South",
+   "lot": 0.1938990759436502
+  },
+  "2094937": {
+   "name": "Galactico's",
+   "manager": "Gregg Prior",
+   "division": "National League South",
+   "lot": 0.7868893676290066
+  },
+  "1263864": {
+   "name": "Glade Microsprays",
+   "manager": "Dr Jo",
+   "division": "National League South",
+   "lot": 0.3121421676375171
+  },
+  "1152294": {
+   "name": "BuKaiØ",
+   "manager": "Leeam Goss-Layani",
+   "division": "National League South",
+   "lot": 0.8111236887141313
+  },
+  "408652": {
+   "name": "rickrl3d",
+   "manager": "Frank Ukadike",
+   "division": "National League South",
+   "lot": 0.6173158432526346
+  },
+  "146669": {
+   "name": "Iberians FC",
+   "manager": "Francis Pinto",
+   "division": "National League South",
+   "lot": 0.9751307949958838
+  },
+  "2220879": {
+   "name": "Ekitike Taka",
+   "manager": "Jordan Harris",
+   "division": "National League South",
+   "lot": 0.00039331859348124
+  },
+  "844973": {
+   "name": "How I Nmecha Mother",
+   "manager": "Ethan Taylor-Bramall",
+   "division": "National League South",
+   "lot": 0.19976661935184592
+  },
+  "4971465": {
+   "name": "GuimaRice",
+   "manager": "Burn A Bow",
+   "division": "National League South",
+   "lot": 0.49170146710885154
+  },
+  "427840": {
+   "name": "SlabHeadBabyy",
+   "manager": "A G",
+   "division": "National League South",
+   "lot": 0.2097437650675833
+  },
+  "719022": {
+   "name": "Chale's Team",
+   "manager": "Chale The gooner",
+   "division": "National League South",
+   "lot": 0.023207630656120193
+  },
+  "3431166": {
+   "name": "Viral Infection FC",
+   "manager": "Sean M",
+   "division": "National League South",
+   "lot": 0.7488878179219657
+  },
+  "1771315": {
+   "name": "Mukhe Niye Dance",
+   "manager": "Srijon Paul Chowdhury",
+   "division": "National League South",
+   "lot": 0.5623920033919402
+  },
+  "3467445": {
+   "name": "FPLRobbedMyName",
+   "manager": "Enmin Zhou",
+   "division": "National League South",
+   "lot": 0.750700464411607
+  },
+  "4240749": {
+   "name": "Maximum Tea Party",
+   "manager": "Jen Unusual",
+   "division": "National League South",
+   "lot": 0.5191114368016733
+  }
+ },
+ "rounds": [
+  {
+   "name": "Qualifying",
+   "gw": 14,
+   "status": "upcoming",
+   "byes": [
+    "7260"
+   ],
+   "matches": [
+    {
+     "a": "630234",
+     "b": "1152294"
+    },
+    {
+     "a": "212",
+     "b": "219976"
+    },
+    {
+     "a": "460039",
+     "b": "974045"
+    },
+    {
+     "a": "3290",
+     "b": "71784"
+    },
+    {
+     "a": "1386433",
+     "b": "5841538"
+    },
+    {
+     "a": "355729",
+     "b": "302"
+    },
+    {
+     "a": "408652",
+     "b": "1655093"
+    },
+    {
+     "a": "394710",
+     "b": "8527"
+    },
+    {
+     "a": "1797146",
+     "b": "30961"
+    },
+    {
+     "a": "2291647",
+     "b": "187862"
+    },
+    {
+     "a": "19868",
+     "b": "2388486"
+    },
+    {
+     "a": "1263864",
+     "b": "44736"
+    },
+    {
+     "a": "4240749",
+     "b": "806282"
+    },
+    {
+     "a": "3327276",
+     "b": "1303902"
+    },
+    {
+     "a": "1965664",
+     "b": "2677321"
+    },
+    {
+     "a": "1224313",
+     "b": "21852"
+    },
+    {
+     "a": "691480",
+     "b": "4550572"
+    },
+    {
+     "a": "719022",
+     "b": "3467445"
+    },
+    {
+     "a": "53346",
+     "b": "150294"
+    },
+    {
+     "a": "266928",
+     "b": "3280"
+    },
+    {
+     "a": "137829",
+     "b": "468650"
+    },
+    {
+     "a": "170435",
+     "b": "2302443"
+    },
+    {
+     "a": "354000",
+     "b": "166621"
+    },
+    {
+     "a": "21096",
+     "b": "687828"
+    },
+    {
+     "a": "106470",
+     "b": "311730"
+    },
+    {
+     "a": "434788",
+     "b": "27375"
+    },
+    {
+     "a": "1824587",
+     "b": "4833361"
+    },
+    {
+     "a": "4123",
+     "b": "68093"
+    },
+    {
+     "a": "888229",
+     "b": "3431166"
+    },
+    {
+     "a": "2220879",
+     "b": "1319219"
+    },
+    {
+     "a": "134948",
+     "b": "42397"
+    },
+    {
+     "a": "1592",
+     "b": "7159"
+    },
+    {
+     "a": "2346343",
+     "b": "4304474"
+    },
+    {
+     "a": "15810",
+     "b": "1230674"
+    },
+    {
+     "a": "394125",
+     "b": "13701"
+    },
+    {
+     "a": "858359",
+     "b": "111648"
+    },
+    {
+     "a": "2267624",
+     "b": "14638"
+    },
+    {
+     "a": "146669",
+     "b": "689692"
+    },
+    {
+     "a": "603221",
+     "b": "74706"
+    },
+    {
+     "a": "32688",
+     "b": "158612"
+    },
+    {
+     "a": "583352",
+     "b": "2781246"
+    },
+    {
+     "a": "604439",
+     "b": "72017"
+    },
+    {
+     "a": "150992",
+     "b": "26806"
+    },
+    {
+     "a": "925082",
+     "b": "733062"
+    },
+    {
+     "a": "427840",
+     "b": "85599"
+    },
+    {
+     "a": "495553",
+     "b": "3250627"
+    },
+    {
+     "a": "191417",
+     "b": "1771315"
+    },
+    {
+     "a": "1544814",
+     "b": "2094937"
+    },
+    {
+     "a": "59541",
+     "b": "4971465"
+    },
+    {
+     "a": "2714812",
+     "b": "1281623"
+    },
+    {
+     "a": "303402",
+     "b": "1647397"
+    },
+    {
+     "a": "844973",
+     "b": "55239"
+    },
+    {
+     "a": "85417",
+     "b": "834274"
+    },
+    {
+     "a": "925",
+     "b": "267272"
+    },
+    {
+     "a": "181220",
+     "b": "609033"
+    },
+    {
+     "a": "162467",
+     "b": "520273"
+    },
+    {
+     "a": "122178",
+     "b": "38943"
+    },
+    {
+     "a": "648695",
+     "b": "3942006"
+    },
+    {
+     "a": "1383021",
+     "b": "60197"
+    },
+    {
+     "a": "664331",
+     "b": "22476"
+    },
+    {
+     "a": "262060",
+     "b": "17023"
+    },
+    {
+     "a": "244538",
+     "b": "82046"
+    },
+    {
+     "a": "1489870",
+     "b": "106365"
+    },
+    {
+     "a": "2827869",
+     "b": "120040"
+    },
+    {
+     "a": "559603",
+     "b": "423077"
+    },
+    {
+     "a": "116752",
+     "b": "19283"
+    },
+    {
+     "a": "20064",
+     "b": "12903"
+    },
+    {
+     "a": "371233",
+     "b": "11057"
+    },
+    {
+     "a": "1056156",
+     "b": "11244"
+    }
+   ]
+  },
+  {
+   "name": "Round of 64",
+   "gw": 15,
+   "status": "upcoming",
+   "matches": []
+  },
+  {
+   "name": "Round of 32",
+   "gw": 16,
+   "status": "upcoming",
+   "matches": []
+  },
+  {
+   "name": "Round of 16",
+   "gw": 17,
+   "status": "upcoming",
+   "matches": []
+  },
+  {
+   "name": "Quarter-finals",
+   "gw": 18,
+   "status": "upcoming",
+   "matches": []
+  },
+  {
+   "name": "Semi-finals",
+   "gw": 19,
+   "status": "upcoming",
+   "matches": []
+  },
+  {
+   "name": "Final",
+   "gw": 20,
+   "status": "upcoming",
+   "matches": []
+  }
+ ],
+ "champion": null
+}
