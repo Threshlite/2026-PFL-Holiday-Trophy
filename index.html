@@ -80,6 +80,45 @@
   tr.cut td { border-bottom: 2px solid var(--live); }
   tr.hl td { background: rgba(140,82,255,.45); }
   .empty { padding: 40px; text-align: center; color: var(--muted); }
+
+  /* clickable matches + line-up panel */
+  .match[data-r] { cursor: pointer; transition: border-color .15s; }
+  .match[data-r]:hover { border-color: var(--purple); }
+  .overlay { position: fixed; inset: 0; background: rgba(5,2,12,.75); display: flex; align-items: flex-start;
+             justify-content: center; padding: 30px 12px; overflow-y: auto; z-index: 10; }
+  .modal { background: var(--panel); border: 1px solid var(--purple); border-radius: 14px; width: 100%;
+           max-width: 760px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px;
+                border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .8px; }
+  .modal-head button { background: none; border: 0; color: var(--text); font-size: 22px; cursor: pointer; line-height: 1; }
+  .sides { display: grid; grid-template-columns: 1fr 1fr; }
+  .side { padding: 14px 16px; min-width: 0; }
+  .side + .side { border-left: 1px solid var(--line); }
+  .side h4 { margin: 0; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .side .meta { color: var(--muted); font-size: 12px; }
+  .side .big { font-size: 30px; font-weight: 800; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+  .side.won .big { color: var(--mint); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; min-height: 20px; }
+  .chip { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: rgba(140,82,255,.3); color: #d9c8ff; }
+  .chip.hit { background: rgba(255,79,139,.18); color: var(--live); }
+  .grp { margin-top: 10px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px;
+         border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+  .pl { display: flex; align-items: center; gap: 6px; padding: 4px 0; font-size: 13px; }
+  .pl .pn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pl .club { color: var(--muted); font-size: 11px; }
+  .pl .pts { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 24px; text-align: right; }
+  .pl.dnp { opacity: .45; }
+  .pl.out { text-decoration: line-through; opacity: .4; }
+  .cap { font-size: 10px; font-weight: 800; border-radius: 50%; width: 17px; height: 17px; display: inline-flex;
+         align-items: center; justify-content: center; background: var(--mint); color: #062b22; flex: none; }
+  .cap.v { background: transparent; border: 1px solid var(--mint); color: var(--mint); }
+  .sub-in { color: var(--mint); font-size: 11px; font-weight: 700; }
+  .modal-foot { padding: 10px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .modal .none { padding: 30px 16px; color: var(--muted); text-align: center; }
+  @media (max-width: 600px) {
+    .side { padding: 12px 10px; } .pl { font-size: 12px; } .side .big { font-size: 24px; }
+    .pl .club { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -120,6 +159,7 @@
     </div>
   </section>
 </main>
+<div id="overlay" class="overlay hidden"></div>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -133,13 +173,14 @@ function teamRow(id, score, cls) {
          `<span class="score">${score ?? ""}</span></div>`;
 }
 
-function matchCard(m, round) {
+function matchCard(m, round, i) {
   if (!m) return `<div class="match">${teamRow(null)}${teamRow(null)}</div>`;
+  const ri = S.rounds.indexOf(round);
   const done = !!m.winner, live = round.status === "live";
   const cls = id => done ? (m.winner === id ? "win" : "lose") : "";
   let note = "";
   if (done && m.decided_by) note = `<div class="note">${esc(S.teams[m.winner].name)} won on ${esc(m.decided_by)}</div>`;
-  return `<div class="match${live ? " live" : ""}">${teamRow(m.a, m.a_score, cls(m.a))}${teamRow(m.b, m.b_score, cls(m.b))}${note}</div>`;
+  return `<div class="match${live ? " live" : ""}" data-r="${ri}" data-i="${i}" title="Click to see both teams">${teamRow(m.a, m.a_score, cls(m.a))}${teamRow(m.b, m.b_score, cls(m.b))}${note}</div>`;
 }
 
 function roundHead(r) {
@@ -152,7 +193,7 @@ function renderBracket() {
   let size = 32, html = "";
   for (const r of rounds) {
     let cards = "";
-    for (let i = 0; i < size; i++) cards += matchCard(r.matches[i], r);
+    for (let i = 0; i < size; i++) cards += matchCard(r.matches[i], r, i);
     html += `<div class="col">${roundHead(r)}<div class="matches">${cards}</div></div>`;
     size = Math.max(1, size / 2);
   }
@@ -169,7 +210,7 @@ function renderQual() {
   let html = `<h2 class="section-title">Qualifying · GW ${q.gw} ${q.status === "live" ? '<span class="tag">LIVE</span>' : ""}</h2>`;
   html += `<p class="info">${q.matches.length} matches. ${q.byes.length ? "Bye: " + q.byes.map(b => "<b>" + esc(S.teams[b].name) + "</b>").join(", ") + ". " : ""}` +
           `The top ${64 - q.byes.length} winners by score (then tiebreakers) reach the Round of 64.</p>`;
-  html += `<div class="qgrid">` + q.matches.map(m => matchCard(m, q)).join("") + `</div>`;
+  html += `<div class="qgrid">` + q.matches.map((m, i) => matchCard(m, q, i)).join("") + `</div>`;
 
   if (settled && q.winner_ranking) {
     const metrics = {};
@@ -201,6 +242,60 @@ function renderHeader() {
                              ` · ${Object.keys(S.teams).length} teams · updated ${when}`;
   $("#champ").innerHTML = S.champion ? `<div class="champ"><img class="logo" src="logo.svg" alt="" onerror="this.remove()"><div>Champion: <b>${esc(S.teams[S.champion].name)}</b><div class="sub">${esc(S.teams[S.champion].manager)} · ${esc(S.teams[S.champion].division)}</div></div></div>` : "";
 }
+
+const CHIPS = { bboost: "Bench Boost", "3xc": "Triple Captain", freehit: "Free Hit", wildcard: "Wildcard", manager: "Assistant Manager" };
+const GROUPS = { GK: "Goalkeeper", DEF: "Defenders", MID: "Midfielders", FWD: "Forwards", MGR: "Manager" };
+
+function playerRow(pk, L, bench) {
+  const [el, pos, mult, cap, vice, pts, mins] = pk;
+  const [name, club] = S.players?.[el] || ["?", ""];
+  const subbedOut = L.subs.some(s => s[1] === el), subbedIn = L.subs.some(s => s[0] === el);
+  const shown = mult > 0 ? pts * mult : pts;
+  const badge = cap ? `<span class="cap">${mult === 3 ? "TC" : "C"}</span>` : vice ? `<span class="cap v">V</span>` : "";
+  const cls = subbedOut ? "out" : (mins === 0 ? "dnp" : "");
+  return `<div class="pl ${cls}">${badge}<span class="pn">${esc(name)} <span class="club">${esc(club)}</span>` +
+         `${subbedIn ? ' <span class="sub-in">↑ sub</span>' : ""}</span><span class="pts">${shown}</span></div>`;
+}
+
+function sideHtml(id, score, L, won) {
+  const t = S.teams[id];
+  let h = `<div class="side${won ? " won" : ""}"><h4>${esc(t.name)}</h4><div class="meta">${esc(t.manager)} · ${esc(t.division)}</div>` +
+          `<div class="big">${score ?? "–"}</div>`;
+  if (!L) return h + `<div class="meta">Team appears once the gameweek deadline passes.</div></div>`;
+  h += `<div class="chips">${L.chip ? `<span class="chip">${esc(CHIPS[L.chip] || L.chip)}</span>` : ""}` +
+       `${L.hits ? `<span class="chip hit">−${L.hits} hit</span>` : ""}</div>`;
+  const xi = L.picks.filter(p => p[1] <= 11), bench = L.picks.filter(p => p[1] > 11);
+  let last = "";
+  for (const pk of xi) {
+    const g = (S.players?.[pk[0]] || [])[2] || "";
+    if (g !== last) { h += `<div class="grp">${GROUPS[g] || g}</div>`; last = g; }
+    h += playerRow(pk, L);
+  }
+  h += `<div class="grp">Bench</div>` + bench.map(pk => playerRow(pk, L, true)).join("");
+  return h + `</div>`;
+}
+
+function openMatch(ri, i) {
+  const r = S.rounds[ri], m = r.matches[i];
+  if (!m) return;
+  const L = r.lineups || {};
+  const foot = m.decided_by ? `${esc(S.teams[m.winner].name)} won on ${esc(m.decided_by)}` :
+               r.status === "live" ? "Live: points refresh about every hour. Faded players haven't played yet (or didn't play)." :
+               r.status === "complete" ? "Final score." : "This round hasn't started yet.";
+  $("#overlay").innerHTML = `<div class="modal" role="dialog"><div class="modal-head"><span>${esc(r.name)} · GW ${r.gw}` +
+    `${r.status === "live" ? '<span class="tag">LIVE</span>' : ""}</span><button aria-label="Close" onclick="closeMatch()">×</button></div>` +
+    `<div class="sides">${sideHtml(m.a, m.a_score, L[m.a], m.winner === m.a)}${sideHtml(m.b, m.b_score, L[m.b], m.winner === m.b)}</div>` +
+    `<div class="modal-foot">${foot} C = captain, V = vice-captain, ↑ = automatic sub, struck through = subbed off.</div></div>`;
+  $("#overlay").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+function closeMatch() { $("#overlay").classList.add("hidden"); document.body.style.overflow = ""; }
+$("#overlay").addEventListener("click", e => { if (e.target.id === "overlay") closeMatch(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeMatch(); });
+document.addEventListener("click", e => {
+  const card = e.target.closest(".match[data-r]");
+  if (card) openMatch(+card.dataset.r, +card.dataset.i);
+});
 
 function render() {
   renderHeader(); renderBracket(); renderQual();
