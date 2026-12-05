@@ -10,11 +10,13 @@ Rules
   places in the round of 64, which is then drawn at random.
 - Every later round: winners meet in bracket order until the final.
 - Score = gameweek points minus transfer hits.
+- When a round is settled and the next round's matchups are set, a short announcement
+  is posted to Discord (secret CUP_WEBHOOK), tagging @everyone; the champion is announced too.
 - Ties (and the qualifying cut) are decided by, in order: vice-captain's points,
   bonus points from the starting XI, bench points, season total, then a coin flip
   drawn in advance (stored as each team's "lot" in bracket.json).
 """
-import json, random, sys, time, urllib.request
+import json, os, random, sys, time, urllib.request
 from datetime import datetime, timezone
 
 API = "https://fantasy.premierleague.com/api"
@@ -182,6 +184,53 @@ def update():
         save(state)
     else:
         print("Nothing new.")
+    try:
+        announce(state)
+    finally:
+        save(state)
+
+
+# ---------------------------------------------------------------- Discord
+# One is picked per round, so the congratulations change every time.
+CONGRATS = [
+    "Congratulations to everyone who made it through!", "Well played to all the teams still standing!",
+    "Huge congrats to everyone advancing!", "Great work to all the survivors!",
+    "Hats off to everyone who made it through!", "Congrats to all the winners!",
+    "Nicely done to everyone still in the hunt!",
+]
+
+
+def discord(msg):
+    payload = {"content": msg, "allowed_mentions": {"parse": ["everyone"]}}
+    req = urllib.request.Request(os.environ["CUP_WEBHOOK"], data=json.dumps(payload).encode(),
+                                 headers={"Content-Type": "application/json", "User-Agent": "pfl-cup"})
+    urllib.request.urlopen(req)
+
+
+def announce(state):
+    """Post once for each round whose matchups are set (after qualifying), and for the champion."""
+    if not os.environ.get("CUP_WEBHOOK", "").strip():
+        print("No CUP_WEBHOOK secret: skipping Discord announcements.")
+        return
+    url = os.environ.get("PAGE_URL", "").strip()
+    title = state.get("title", "PFL Cup")
+    for i, rnd in enumerate(state["rounds"]):
+        if i == 0 or not rnd["matches"] or rnd.get("announced"):
+            continue
+        what = "The Final" if rnd["name"] == "Final" else f"The {rnd['name']} bracket"
+        congrats = CONGRATS[rnd["gw"] % len(CONGRATS)]
+        msg = (f"🏆 **{title}**\n{congrats} {what} (GW {rnd['gw']}) is set. Check your matchup:\n{url}\n\n"
+               f"@everyone")
+        discord(msg)
+        rnd["announced"] = True
+        print(f"Announced {rnd['name']}.")
+    if state.get("champion") and not state.get("champion_announced"):
+        t = state["teams"][state["champion"]]
+        msg = (f"🏆 **{title}**\nCongratulations to **{t['name']}** ({t['manager']}, {t['division']}), "
+               f"your champions! 🎉\n{url}\n\n@everyone")
+        discord(msg)
+        state["champion_announced"] = True
+        print("Announced champion.")
 
 
 def save(state):
