@@ -26,7 +26,9 @@ jobs:
       - name: Draw or update the bracket
         env:
           ACTION: ${{ github.event.inputs.action || 'update' }}
+          CUP_WEBHOOK: ${{ secrets.CUP_WEBHOOK }}
         run: |
+          export PAGE_URL="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
           if [ "$ACTION" = "draw" ]; then
             python3 cup.py draw 14
           elif [ -f bracket.json ]; then
@@ -35,6 +37,7 @@ jobs:
             echo "No draw yet."
           fi
       - name: Save the bracket
+        if: always()
         run: |
           git config user.name "pfl-cup-bot"
           git config user.email "pfl-cup-bot@users.noreply.github.com"

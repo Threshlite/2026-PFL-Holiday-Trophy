@@ -247,6 +247,9 @@ def announce(state):
     for i, rnd in enumerate(state["rounds"]):
         if i == 0 or not rnd["matches"] or rnd.get("announced"):
             continue
+        if rnd["status"] == "complete":      # already played: too late to announce, so skip it quietly
+            rnd["announced"] = True
+            continue
         what = "The Final" if rnd["name"] == "Final" else f"The {rnd['name']} bracket"
         congrats = CONGRATS[rnd["gw"] % len(CONGRATS)]
         msg = (f"🏆 **{title}**\n{congrats} {what} (GW {rnd['gw']}) is set. Check your matchup:\n{url}\n\n"
