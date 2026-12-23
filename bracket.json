@@ -32585,7 +32585,8 @@
       ]
      ]
     }
-   }
+   },
+   "announced": true
   },
   {
    "name": "Round of 32",
@@ -37599,7 +37600,8 @@
      ],
      "subs": []
     }
-   }
+   },
+   "announced": true
   },
   {
    "name": "Round of 16",
@@ -37638,7 +37640,8 @@
      "a": "1592",
      "b": "7260"
     }
-   ]
+   ],
+   "announced": true
   },
   {
    "name": "Quarter-finals",
